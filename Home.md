@@ -71,7 +71,41 @@ likelihood (似然度 lik_words_given_topic + lik_topic)
 
 ## 使用指南
 
+可以参考如下步骤：
+
+# install java and hadoop
+
+[hadoop](https://www.tuicool.com/articles/QvYVju)
+
+[hadoop](https://tecadmin.net/setup-hadoop-2-4-single-node-cluster-on-linux/)
+
+# install boost
+
+[boost](https://stackoverflow.com/questions/12578499/how-to-install-boost-on-ubuntu)
+
+# install protobuf-c
+
+[protobuf](https://stackoverflow.com/questions/15942535/how-to-install-lprotobuf-c-in-ubuntu-for-c-language)
+
+# install graphlite
+
+[GraphLite](https://github.com/schencoding/GraphLite)
+
+
 ## 测试结果
 
+测试结果见 [lda-out](https://github.com/suxi1314/cgs_lda/tree/master/lda-output)
 
+目前可以看到，800个超步后， doc矩阵仍然是密集的， word矩阵是理想的稀疏矩阵
 
+likelihood越来越大，这是个糟糕的状况
+
+造成这种情况的可能原因是
+
+### NTOPICS 取了10
+
+详见 [一个超步内发送消息量过大导致阻塞](https://github.com/suxi1314/cgs_lda/issues/7)
+
+### doc_topic_count不是所有邻居并发操作
+
+详见 [https://github.com/suxi1314/cgs_lda/issues/6](word节点上的Gibbs采样存在的并发问题 )
