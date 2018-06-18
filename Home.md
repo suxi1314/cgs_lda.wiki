@@ -59,6 +59,16 @@ doc节点收到来自word节点的新的topic分配，并修改自己存储的�
 
 把更新后的doc节点上的topic分配发送给所有邻居word节点
 
+**统计**
+
+由于是两个超步完成一轮采样， 所以这里只在奇数超步中调用Aggregator
+
+主要统计两个量：
+
+global_topic_count[NTOPICS] (每个topic在所有节点上出现的次数之和)
+
+likelihood (似然度 lik_words_given_topic + lik_topic)
+
 ## 使用指南
 
 ## 测试结果
