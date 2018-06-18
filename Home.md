@@ -118,7 +118,9 @@ lda-input 放在 Graphlite/
 
 ## 测试结果
 
-测试结果见 [lda-out](https://github.com/suxi1314/cgs_lda/tree/master/lda-output)
+测试结果见 [lda-out](https://github.com/suxi1314/cgs_lda/tree/master/lda-output) 
+
+以及 [WorkerOut](https://github.com/suxi1314/cgs_lda/tree/master/WorkerOut)
 
 目前可以看到，800个超步后， doc矩阵仍然是密集的， word矩阵是理想的稀疏矩阵
 
