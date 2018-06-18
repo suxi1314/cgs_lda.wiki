@@ -4,10 +4,17 @@ Welcome to the cgs_lda wiki!
 
 cgs_lda 是在Graphlite上对基于 Collapsed Gibbs Sampler (CGS) 的 Latent * Dirichlet Allocation (LDA) 模型的实现.
 
+原理可以参考
+
+Griffiths, Thomas L.; Steyvers, Mark (April 6, 2004). "Finding scientific topics". Proceedings of the National Academy of Sciences. 101 (Suppl. 1): 5228–5235.
+
+Blei, David M.; Ng, Andrew Y.; Jordan, Michael I (January 2003). Lafferty, John, ed. "Latent Dirichlet Allocation". Journal of Machine Learning Research. 3 (4–5): pp.
+
 ## 数据集
 
-详细解释见 [Divide Data](https://github.com/suxi1314/cgs_lda/issues/1)
+使用的原始数据集是  [Bag of words Data Set](http://archive.ics.uci.edu/ml/datasets/Bag+of+Words)
 
+对数据集进行了整理和分割 [Divide Data](https://github.com/suxi1314/cgs_lda/issues/1)
 
 分割后的数据集形式如下：
 
