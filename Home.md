@@ -71,26 +71,43 @@ likelihood (似然度 lik_words_given_topic + lik_topic)
 
 ## 使用指南
 
-可以参考如下步骤：
+### 安装
 
-# install java and hadoop
+**install java and hadoop**
 
 [hadoop](https://www.tuicool.com/articles/QvYVju)
 
 [hadoop](https://tecadmin.net/setup-hadoop-2-4-single-node-cluster-on-linux/)
 
-# install boost
+**install boost**
 
 [boost](https://stackoverflow.com/questions/12578499/how-to-install-boost-on-ubuntu)
 
-# install protobuf-c
+**install protobuf-c**
 
 [protobuf](https://stackoverflow.com/questions/15942535/how-to-install-lprotobuf-c-in-ubuntu-for-c-language)
 
-# install graphlite
+**install graphlite**
 
 [GraphLite](https://github.com/schencoding/GraphLite)
 
+### 使用
+
+把src/cgs_lda.cc 和 src/Makefile 文件放在GraphLite/example/
+
+lda-input 放在 Graphlite/
+
+执行如下操作
+
+`. bin/setenv`
+`cd engine`
+`make`
+`cd example`
+`make`
+`cd ../`
+`start-graphlite example/cgs_lda.so lda-input/doc_word_count_8w lda-output/doc_word_count`
+
+在 GraphLite/lda-output/ 查看结果
 
 ## 测试结果
 
@@ -102,10 +119,10 @@ likelihood越来越大，这是个糟糕的状况
 
 造成这种情况的可能原因是
 
-### NTOPICS 取了10
+**NTOPICS 取了10而不是50**
 
 详见 [一个超步内发送消息量过大导致阻塞](https://github.com/suxi1314/cgs_lda/issues/7)
 
-### doc_topic_count不是所有邻居并发操作
+**doc_topic_count不是所有邻居并发操作**
 
 详见 [https://github.com/suxi1314/cgs_lda/issues/6](word节点上的Gibbs采样存在的并发问题 )
