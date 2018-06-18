@@ -27,11 +27,9 @@ cgs_lda 是在Graphlite上对基于 Collapsed Gibbs Sampler (CGS) 的 Latent * D
 
 ## 主要思路
 
-图解见 [Gibbs Sampling](https://github.com/suxi1314/cgs_lda/issues/4)
-
 ### 图
 
-关于图的纠结见 [https://github.com/suxi1314/cgs_lda/issues/3](load graph)
+关于图的纠结见  [Load Graph](https://github.com/suxi1314/cgs_lda/issues/3)
 
 节点有两种类型，word节点和doc节点
 
@@ -42,6 +40,8 @@ cgs_lda 是在Graphlite上对基于 Collapsed Gibbs Sampler (CGS) 的 Latent * D
 从word指向doc的边保存该word在该doc上出现的每一次，在最近的一个超步上被分配到的topic
 
 ### 采样过程
+
+图解见  [Gibbs Sampling](https://github.com/suxi1314/cgs_lda/issues/4)
 
 把每一轮采样分成两个超步完成：
 
