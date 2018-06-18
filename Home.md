@@ -40,7 +40,7 @@ Blei, David M.; Ng, Andrew Y.; Jordan, Michael I (January 2003). Lafferty, John,
 
 节点有两种类型，word节点和doc节点
 
-节点保持该word或者doc历史上分配到的每个topic的次数
+节点保持该word或者doc分配到每个topic的次数
 
 边是从word指向doc或从doc指向word的
 
@@ -56,13 +56,13 @@ Blei, David M.; Ng, Andrew Y.; Jordan, Michael I (January 2003). Lafferty, John,
 
 word节点对全局的topic出现次数、该word上topic出现次数以及邻居doc上的topic出现次数进行 Gibbs采样
 
-使用采样结果的多项分布得到新的topic分配，并修改自己存储的在该word上的历史topic分配。
+使用采样结果的多项分布得到新的topic分配，并更新自己存储的在该word上的topic分配。
 
 把新的分配写入边的数据，并发送一份副本给通过这个边连接的doc节点
 
 **奇数超步**
 
-doc节点收到来自word节点的新的topic分配，并修改自己存储的在该doc上的历史topic分配
+doc节点收到来自word节点的新的topic分配，并更新自己存储的在该doc上的topic分配。
 
 把更新后的doc节点上的topic分配发送给所有邻居word节点
 
