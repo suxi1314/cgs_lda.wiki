@@ -1,13 +1,65 @@
 Welcome to the cgs_lda wiki!
 
-# 简介
+## 简介
+
 cgs_lda 是在Graphlite上对基于 Collapsed Gibbs Sampler (CGS) 的 Latent * Dirichlet Allocation (LDA) 模型的实现.
 
-# 主要思路
+## 数据集
 
-# 使用指南
+详细解释见 [Divide Data](https://github.com/suxi1314/cgs_lda/issues/1)
 
-# 测试结果
+
+分割后的数据集形式如下：
+
+        2 5 3
+        4
+        0 5 1
+        0 6 1
+        4 5 1
+        4 6 1
+
+第一行： 该worker的节点数 总的doc数NDOCS 总的word数NWORDS （节点编号小于NDOCS的是doc, 大于等于NDOCS的是word）
+
+第二行： 边数
+
+第三行： 连续的doc编号 连续的word编号 word在doc中出现的次数  （表示word指向doc或doc指向word的一条边）
+
+
+## 主要思路
+
+图解见 [Gibbs Sampling](https://github.com/suxi1314/cgs_lda/issues/4)
+
+### 图
+
+节点有两种类型，word节点和doc节点
+
+节点保持该word或者doc历史上分配到的每个topic的次数
+
+边是从word指向doc或从doc指向word的
+
+从word指向doc的边保存该word在该doc上出现的每一次，在最近的一个超步上被分配到的topic
+
+### 采样过程
+
+把每一轮采样分成两个超步完成：
+
+**偶数超步**
+
+word节点对全局的topic出现次数、该word上topic出现次数以及邻居doc上的topic出现次数进行 Gibbs采样
+
+使用采样结果的多项分布得到新的topic分配，并修改自己存储的在该word上的历史topic分配。
+
+把新的分配写入边的数据，并发送一份副本给通过这个边连接的doc节点
+
+**奇数超步**
+
+doc节点收到来自word节点的新的topic分配，并修改自己存储的在该doc上的历史topic分配
+
+把更新后的doc节点上的topic分配发送给所有邻居word节点
+
+## 使用指南
+
+## 测试结果
 
 
 
