@@ -31,6 +31,8 @@ cgs_lda 是在Graphlite上对基于 Collapsed Gibbs Sampler (CGS) 的 Latent * D
 
 ### 图
 
+关于图的纠结见 [https://github.com/suxi1314/cgs_lda/issues/3](load graph)
+
 节点有两种类型，word节点和doc节点
 
 节点保持该word或者doc历史上分配到的每个topic的次数
